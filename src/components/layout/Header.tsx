@@ -102,7 +102,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         <form
           className="relative hidden md:block w-48 lg:w-64"
           role="search"
-          onSubmit={(e) => { e.preventDefault(); handleSearch(); }}
+          onSubmit={(e) => {
+  e.preventDefault();
+
+  console.log("SEARCH BUTTON WORKING");
+  console.log("Entered text:", searchQuery);
+
+  handleSearch();
+}}
         >
           <button
             type="submit"

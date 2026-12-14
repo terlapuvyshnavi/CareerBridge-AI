@@ -1,0 +1,17 @@
+CareerBridge AI - GitHub Pages deployment fixes
+
+Target URL:
+https://terlapuvyshnavi.github.io/CareerBridge-AI/
+
+Changes included:
+1. vite.config.ts now sets base to /CareerBridge-AI/ so production assets resolve under the GitHub Pages repository path.
+2. .github/workflows/deploy.yml builds the Vite app and deploys the dist directory to GitHub Pages on pushes to main.
+3. README.md includes GitHub Pages deployment and local build instructions.
+
+Important:
+- In GitHub, open Settings > Pages > Build and deployment and set Source to GitHub Actions.
+- Upload/commit the contents of this folder to the main branch of the existing CareerBridge-AI repository, preserving the folder structure (including the hidden .github folder).
+- The original index.html should keep its /src/main.tsx entry. Vite rewrites it to the built asset reference in dist/index.html during npm run build.
+- After pushing, check the Actions tab. The workflow must finish successfully.
+
+Local build verification was not completed in this environment because npm dependency installation timed out. GitHub Actions will perform npm ci and npm run build after the files are pushed.
